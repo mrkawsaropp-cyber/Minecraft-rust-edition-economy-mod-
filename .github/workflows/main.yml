@@ -1,0 +1,43 @@
+name: Universal Starling Mod Builder
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev pkg-config libssl-dev zip
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Detect Mod Type & Build
+        run: |
+          if [ -f "sunrise-mod.toml" ]; then
+            echo "Detected Sunrise mod (Starling Preview / Sunrise)"
+            cargo install --git https://github.com/sunrise-org/sunrise.git cargo-sunrise-mod
+            cargo sunrise-mod check
+            cargo sunrise-mod build
+          elif [ -f "horizon-mod.toml" ] || [ -f "horizon-mixin.toml" ]; then
+            echo "Detected Horizon mod (Starling 0.9.x)"
+            cargo install --git https://github.com cargo-horizon-mod
+            cargo horizon-mod build
+          else
+            echo "No manifest found! Make sure sunrise-mod.toml or horizon-mod.toml is in the root folder."
+            exit 1
+          fi
+
+      - name: Upload Built Mod Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: built-starling-mod
+          path: |
+            target/sunrise-mod/*.smod
+            target/horizon-mod/*.hmod
