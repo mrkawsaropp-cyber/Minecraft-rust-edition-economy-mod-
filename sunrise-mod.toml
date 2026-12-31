@@ -1,0 +1,12 @@
+id = "starling_economy_shop"
+name = "Starling Economy Shop"
+version = "4.1.1"
+description = "Starling 0.9.4 economy rewrite with a 309-item shop catalogue, editable prices and categories, spawner eggs, permanent VIP discounts and sell bonuses, persistent wallet and bank with 2% daily compound interest, daily rewards and player Ender Chest access."
+authors = ["Starling Economy Shop"]
+side = "both"
+api = "0.2"
+
+[native]
+game = "26.3"
+sunrise = "94256510f74e6843754e0a93fd9e4da7e45b1056"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
